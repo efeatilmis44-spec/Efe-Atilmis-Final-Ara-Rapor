@@ -1,0 +1,106 @@
+{
+  "modul": "beton",
+  "baslik": "Beton Dayanımı Tahmini",
+  "gorev": "regresyon",
+  "hedef": "dayanim_MPa",
+  "birim": "MPa",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "cimento_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 121.0,
+      "max": 539.9,
+      "medyan": 311.79999999999995
+    },
+    {
+      "ad": "curuf_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 298.9,
+      "medyan": 50.599999999999994
+    },
+    {
+      "ad": "kul_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 196.5,
+      "medyan": 36.0
+    },
+    {
+      "ad": "su_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 125.5,
+      "max": 224.6,
+      "medyan": 170.55
+    },
+    {
+      "ad": "superakiskan_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 19.98,
+      "medyan": 7.29
+    },
+    {
+      "ad": "iri_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 838.6,
+      "max": 1330.5,
+      "medyan": 1060.3
+    },
+    {
+      "ad": "ince_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 451.8,
+      "max": 826.7,
+      "medyan": 646.5
+    },
+    {
+      "ad": "yas_gun",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 3.0,
+      "max": 365.0,
+      "medyan": 28.0
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 3.9744825463080757,
+    "rmse": 5.097401066615451,
+    "r2": 0.915404774016948
+  },
+  "taban": {
+    "mae": 14.6976934375,
+    "rmse": 17.571730851745137,
+    "r2": -0.005257516168981402
+  },
+  "algoritma": "Gradient Boosting",
+  "parametreler": {
+    "on_isleme": "StandardScaler",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "n_estimators": 250,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "subsample": 1.0,
+    "min_samples_leaf": 1
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model, 400 satırlık eğitim verisindeki karışım oranları ve numune yaşı ilişkilerinden öğrenmiştir; kür koşulları (sıcaklık, nem, suda/buharda kür), agrega mineralojisi veya katkı kimyasındaki farklılıklar basınç dayanımı tahmininde sapmaya yol açabilir.",
+    "Eğitim verisindeki çimento, katkı, agrega ve numune yaşı aralıklarının dışındaki çok erken yaşlardaki veya yüksek dayanımlı özel karışımlarda tahmin hatası artabilir."
+  ],
+  "veri_ozeti": "33164170195fe66420d2c1621be8c5440b678a8c15f679dd5c97fcf68a87ce3c",
+  "paket_no": 2023232018,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
