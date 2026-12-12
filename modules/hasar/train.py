@@ -19,35 +19,30 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from core.yardimci import cv_olc, model_kaydet, taban_olc, veri_yukle
 
-# ============================================================================
-# PARAMETRELER — değiştirebileceğiniz tüm ayarlar burada toplanmıştır.
-# Sayıları değiştirip dosyayı yeniden çalıştırın; kodun geri kalanına dokunmanız gerekmez.
-# ============================================================================
 PARAMETRELER = {
     "lojistik_regresyon": {
-        "C": 1.0,                 # Düzenlileştirme ters katsayısı (büyüdükçe daha esnek)
-        "max_iter": 1000,         # Yakınsama için maksimum iterasyon sayısı
-        "class_weight": None,     # Sınıf dengesizliği ağırlığı (None veya "balanced")
+        "C": 1.0,
+        "max_iter": 1000,
+        "class_weight": None,
     },
     "rastgele_orman": {
-        "n_estimators": 300,      # Ağaç sayısı
-        "max_depth": None,        # Maksimum ağaç derinliği (None: sınırsız)
-        "min_samples_leaf": 1,    # Yaprak düğümdeki minimum örnek sayısı
-        "max_features": "sqrt",   # Her bölünmede dikkate alınacak özellik sayısı/oranı
-        "class_weight": None,     # Sınıf dengesizliği ağırlığı (None veya "balanced")
+        "n_estimators": 300,
+        "max_depth": None,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": None,
     },
     "gradient_boosting": {
-        "n_estimators": 200,      # Güçlendirme aşaması sayısı
-        "learning_rate": 0.05,    # Öğrenme hızı
-        "max_depth": 3,           # Ağaç derinliği
-        "subsample": 1.0,         # Her ağaç için örneklem oranı
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "subsample": 1.0,
     },
 }
 
 MODUL = "hasar"
 X, y, gruplar = veri_yukle(MODUL)
 
-# Sözleşmedeki girdi sırası (bina_no ve hasar_etiketi yasaklı sütunlardır)
 GIRDI_SUTUNLARI = [
     "yapi_turu",
     "kat_sayisi",
@@ -61,7 +56,6 @@ GIRDI_SUTUNLARI = [
 ]
 X = X[GIRDI_SUTUNLARI]
 
-# 1) Ön işleme: kategorik sütunlar OneHotEncoder ile, sayısal sütunlar StandardScaler ile işlenir.
 kategori_sutunlari = X.select_dtypes(exclude="number").columns.tolist()
 sayisal_sutunlari = X.select_dtypes(include="number").columns.tolist()
 
@@ -70,7 +64,6 @@ on_isleme = ColumnTransformer([
     ("sayi", StandardScaler(), sayisal_sutunlari),
 ])
 
-# 2) Aday sınıflandırıcılar: basit doğrusal model ve esnek ağaç/boosting modelleri
 adaylar = {
     "Lojistik Regresyon": Pipeline([
         ("on_isleme", on_isleme),
@@ -94,7 +87,6 @@ for ad, model in adaylar.items():
     print(f"--- {ad} ---")
     sonuclar[ad] = cv_olc(MODUL, model, X, y, gruplar)
 
-# 3) Çapraz doğrulama accuracy skoruna göre en iyi adayı seç, tüm veriyle eğit ve kaydet
 en_iyi_ad = max(sonuclar, key=lambda k: sonuclar[k]["accuracy"])
 print(f"\nSeçilen model: {en_iyi_ad}")
 
@@ -127,15 +119,3 @@ model_kaydet(
     parametreler=aktif_parametreler,
     sinirlar=sinirlar,
 )
-```[cite: 9, 10]
-
----
-
-### 2. Colab'da Çek, Eğit ve Test Et
-Colab'da yeni bir kutucuk açıp şu komutları çalıştır:
-
-```python
-%cd /content/Efe-Atilmis-Final-Ara-Rapor
-!git pull
-!python modules/hasar/train.py
-!python tools/test_modul.py hasar
