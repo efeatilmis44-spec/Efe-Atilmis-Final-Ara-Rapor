@@ -1,0 +1,91 @@
+{
+  "modul": "zemin",
+  "baslik": "Sıvılaşma Riski Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "sivilasma",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "PGA_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.4,
+      "medyan": 0.3
+    },
+    {
+      "ad": "derinlik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.5,
+      "max": 15.0,
+      "medyan": 7.5
+    },
+    {
+      "ad": "gwt_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.0,
+      "max": 3.0,
+      "medyan": 2.0
+    },
+    {
+      "ad": "N1_60",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.8,
+      "max": 102.7,
+      "medyan": 26.0
+    },
+    {
+      "ad": "ince_dane_yuzde",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 37.0,
+      "medyan": 10.0
+    },
+    {
+      "ad": "sigma_v_eff_kPa",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 20.6,
+      "max": 161.6,
+      "medyan": 82.4
+    }
+  ],
+  "siniflar": {
+    "0": "Sıvılaşma beklenmiyor",
+    "1": "Sıvılaşma riski var"
+  },
+  "cv": {
+    "accuracy": 0.896551724137931,
+    "recall_pozitif": 0.9230769230769231,
+    "precision_pozitif": 0.8571428571428571
+  },
+  "taban": {
+    "accuracy": 0.44061302681992337,
+    "recall_pozitif": 0.10256410256410256,
+    "precision_pozitif": 0.22641509433962265
+  },
+  "algoritma": "Lojistik Regresyon",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "cv": "GroupKFold(5) [sondaj_no]",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  },
+  "n_egitim": 261,
+  "sinirlar": [
+    "Model, yaklaşık 300 satırlık eğitim verisindeki PGA_g, derinlik, yeraltı su seviyesi, N1_60, ince dane yüzdesi ve efektif düşey gerilme ilişkilerinden öğrenmiştir; deprem büyüklüğü/süresi, tabakalaşma detayları veya laboratuvar/saha koşulları gibi veride olmayan etkenler sıvılaşma riski tahmininde sapmaya yol açabilir.",
+    "Eğitim verisindeki sondaj derinliği, yeraltı su seviyesi ve N1_60 aralıklarının dışındaki uç değerlerde veya ince dane oranı yüksek geçiş tabakalarında doğruluk ve sıvılaşan sınıf duyarlılığı düşebilir."
+  ],
+  "veri_ozeti": "75512f1f108706a48eb5b9989193bf81f3e28c155b26fceba8f0fcc0174956a5",
+  "paket_no": 2023232018,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
