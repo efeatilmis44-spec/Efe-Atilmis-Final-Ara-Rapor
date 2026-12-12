@@ -112,22 +112,3 @@ if "Ridge" in en_iyi_ad:
     aktif_parametreler["alpha"] = PARAMETRELER["ridge_alpha"]
 elif "Rastgele Orman" in en_iyi_ad:
     aktif_parametreler.update(PARAMETRELER["rastgele_orman"])
-elif "Gradient Boosting" in en_iyi_ad:
-    aktif_parametreler.update(PARAMETRELER["gradient_boosting"])
-
-sinirlar = [
-    "Model, 400 satırlık yapay eğitim verisiyle öğrenmiştir; enflasyon, piyasa dalgalanmaları ve şantiye koşulları gibi tabloda bulunmayan etkenler gerçek maliyetten sapmaya yol açabilir.",
-    "Eğitim verisindeki alan, kat sayısı, inşaat yılı, zemin sınıfı ve şehir aralıklarının dışındaki uç projelerde tahmin güvenilirliği düşer.",
-]
-
-model_kaydet(
-    MODUL,
-    final_model,
-    X,
-    y,
-    cv=sonuclar[en_iyi_ad],
-    taban=taban,
-    algoritma=en_iyi_ad,
-    parametreler=aktif_parametreler,
-    sinirlar=sinirlar,
-)
