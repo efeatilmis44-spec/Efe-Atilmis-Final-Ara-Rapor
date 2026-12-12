@@ -1,0 +1,93 @@
+{
+  "modul": "maliyet",
+  "baslik": "İnşaat Maliyet Tahmini",
+  "gorev": "regresyon",
+  "hedef": "toplam_maliyet_TL",
+  "birim": "TL",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 303.0,
+      "max": 3491.0,
+      "medyan": 2042.5
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 8.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2020.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "A"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Konya"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 14964547.258183938,
+    "rmse": 21033219.299364336,
+    "r2": 0.9172724897710168
+  },
+  "taban": {
+    "mae": 59996028.34375,
+    "rmse": 73229668.97616138,
+    "r2": -0.002796007084482799
+  },
+  "algoritma": "Gradient Boosting + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "hedef_donusumu": "log (TransformedTargetRegressor)",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "n_estimators": 200,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "subsample": 1.0,
+    "min_samples_leaf": 1
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model, 400 satırlık yapay eğitim verisiyle öğrenmiştir; enflasyon, piyasa dalgalanmaları ve şantiye koşulları gibi tabloda bulunmayan etkenler gerçek maliyetten sapmaya yol açabilir.",
+    "Eğitim verisindeki alan, kat sayısı, inşaat yılı, zemin sınıfı ve şehir aralıklarının dışındaki uç projelerde tahmin güvenilirliği düşer."
+  ],
+  "veri_ozeti": "f76c983a18ac02c7c18f0546bb9e7881bff803be08aece592e5e2f876894116f",
+  "paket_no": 2023232018,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
