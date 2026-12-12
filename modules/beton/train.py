@@ -157,7 +157,4 @@ model_kaydet(
     y,
     cv=sonuclar[en_iyi_ad],
     taban=taban,
-    algoritma=en_iyi_ad,
-    parametreler=aktif_parametreler,
-    sinirlar=sinirlar,
-)
+    algoritma=en_iyi_ad
