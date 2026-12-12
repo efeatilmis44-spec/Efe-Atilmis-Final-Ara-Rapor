@@ -1,0 +1,89 @@
+{
+  "modul": "sure",
+  "baslik": "Yapım Süresi Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sure_ay",
+  "birim": "ay",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 307.0,
+      "max": 3498.0,
+      "medyan": 1931.0
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2019.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "B"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Antalya"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 2.0315606159003567,
+    "rmse": 2.6029256193399126,
+    "r2": 0.8549102849219016
+  },
+  "taban": {
+    "mae": 5.593265624999999,
+    "rmse": 6.837541247590393,
+    "r2": -0.0011819940991641964
+  },
+  "algoritma": "Ridge",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "hedef_log_donusumu": true,
+    "alpha": 1.0
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model, 400 satırlık eğitim verisindeki alan, kat sayısı, yapım yılı, zemin sınıfı ve şehir ilişkilerinden öğrenmiştir; saha lojistiği, tedarik gecikmeleri veya ruhsat/hava koşulları gibi veride yer almayan etkenler proje süresini değiştirebilir.",
+    "Eğitim verisindeki metrekare, kat sayısı ve yapım yılı aralıklarının dışındaki çok büyük veya özel projelerde tahmin doğruluğu düşebilir."
+  ],
+  "veri_ozeti": "5b482c088a2e7a07c2a9b5ad55871210592bf720eb009e7467417d7fb978031c",
+  "paket_no": 2023232018,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
