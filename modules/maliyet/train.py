@@ -20,37 +20,30 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from core.yardimci import cv_olc, model_kaydet, taban_olc, veri_yukle
 
-# ============================================================================
-# PARAMETRELER — değiştirebileceğiniz tüm ayarlar burada toplanmıştır.
-# Sayıları değiştirip dosyayı yeniden çalıştırın; kodun geri kalanına dokunmanız gerekmez.
-# ============================================================================
 PARAMETRELER = {
-    "ridge_alpha": 1.0,  # Ridge regresyon düzenlileştirme katsayısı
+    "ridge_alpha": 1.0,
     "rastgele_orman": {
-        "n_estimators": 200,      # Ağaç sayısı
-        "max_depth": None,        # Maksimum ağaç derinliği (None: sınırsız)
-        "min_samples_leaf": 1,    # Yaprak düğümdeki minimum örnek sayısı
-        "max_features": 1.0,      # Her bölünmede dikkate alınacak özellik oranı
+        "n_estimators": 200,
+        "max_depth": None,
+        "min_samples_leaf": 1,
+        "max_features": 1.0,
     },
     "gradient_boosting": {
-        "n_estimators": 200,      # Güçlendirme aşaması sayısı
-        "learning_rate": 0.05,    # Öğrenme hızı
-        "max_depth": 3,           # Ağaç derinliği
-        "subsample": 1.0,         # Her ağaç için örneklem oranı
-        "min_samples_leaf": 1,    # Yaprak düğümdeki minimum örnek sayısı
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "subsample": 1.0,
+        "min_samples_leaf": 1,
     },
-    "log_hedef_dene": True,       # Hedefin (toplam_maliyet_TL) log dönüşümü denensin mi?
+    "log_hedef_dene": True,
 }
 
 MODUL = "maliyet"
 X, y, gruplar = veri_yukle(MODUL)
 
-# Sözleşmedeki girdi sırası: alan_m2, kat_sayisi, insaat_yili, zemin_sinifi, sehir
-# (proje_no ve sure_ay yasaklı sütunlardır ve X'e dahil edilmemelidir)
 GIRDI_SUTUNLARI = ["alan_m2", "kat_sayisi", "insaat_yili", "zemin_sinifi", "sehir"]
 X = X[GIRDI_SUTUNLARI]
 
-# 1) Ön işleme: metin sütunları OneHotEncoder ile, sayısal sütunlar StandardScaler ile işlenir.
 kategori_sutunlari = X.select_dtypes(exclude="number").columns.tolist()
 sayisal_sutunlari = X.select_dtypes(include="number").columns.tolist()
 
@@ -59,7 +52,6 @@ on_isleme = ColumnTransformer([
     ("sayi", StandardScaler(), sayisal_sutunlari),
 ])
 
-# 2) Aday modeller: basit doğrusal model, düzenlileştirilmiş model, esnek ağaç modelleri ve log-hedefli aday
 adaylar = {
     "Lineer Regresyon": Pipeline([
         ("on_isleme", on_isleme),
@@ -97,7 +89,6 @@ for ad, model in adaylar.items():
     print(f"--- {ad} ---")
     sonuclar[ad] = cv_olc(MODUL, model, X, y, gruplar)
 
-# 3) Çapraz doğrulama R² skoruna göre en iyi adayı seç, tüm veriyle eğit ve kaydet
 en_iyi_ad = max(sonuclar, key=lambda k: sonuclar[k]["r2"])
 print(f"\nSeçilen model: {en_iyi_ad}")
 
@@ -112,3 +103,22 @@ if "Ridge" in en_iyi_ad:
     aktif_parametreler["alpha"] = PARAMETRELER["ridge_alpha"]
 elif "Rastgele Orman" in en_iyi_ad:
     aktif_parametreler.update(PARAMETRELER["rastgele_orman"])
+elif "Gradient Boosting" in en_iyi_ad:
+    aktif_parametreler.update(PARAMETRELER["gradient_boosting"])
+
+sinirlar = [
+    "Model, 400 satırlık yapay eğitim verisiyle öğrenmiştir; enflasyon, piyasa dalgalanmaları ve şantiye koşulları gibi tabloda bulunmayan etkenler gerçek maliyetten sapmaya yol açabilir.",
+    "Eğitim verisindeki alan, kat sayısı, inşaat yılı, zemin sınıfı ve şehir aralıklarının dışındaki uç projelerde tahmin güvenilirliği düşer.",
+]
+
+model_kaydet(
+    MODUL,
+    final_model,
+    X,
+    y,
+    cv=sonuclar[en_iyi_ad],
+    taban=taban,
+    algoritma=en_iyi_ad,
+    parametreler=aktif_parametreler,
+    sinirlar=sinirlar,
+)
