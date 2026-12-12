@@ -18,6 +18,7 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
+from core import moduller as core_moduller
 from core.yardimci import cv_olc, model_kaydet, taban_olc, veri_yukle
 
 # ============================================================================
@@ -52,9 +53,8 @@ PARAMETRELER = {
 }
 
 MODUL = "beton"
-X, y, gruplar = veri_yukle(MODUL)
 
-# Sözleşmedeki girdi sırası (numune_no ve su_bag_orani yasaklıdır)
+# Sözleşmedeki girdi sırası ve hedef sütunu (numune_no ve su_bag_orani yasaklıdır)
 GIRDI_SUTUNLARI = [
     "cimento_kg",
     "curuf_kg",
@@ -65,6 +65,19 @@ GIRDI_SUTUNLARI = [
     "ince_agrega_kg",
     "yas_gun",
 ]
+HEDEF_SUTUNU = "dayanim_MPa"
+
+# MODULLER["beton"] henüz veri/hedef/girdiler içermiyorsa sözleşmeyle doldur
+beton_tanim = core_moduller.MODULLER[MODUL]
+if not beton_tanim.get("veri"):
+    beton_tanim["veri"] = "beton_egitim.csv"
+if not beton_tanim.get("hedef"):
+    beton_tanim["hedef"] = HEDEF_SUTUNU
+if not beton_tanim.get("girdiler"):
+    beton_tanim["girdiler"] = GIRDI_SUTUNLARI
+beton_tanim["hazir_degil"] = False
+
+X, y, gruplar = veri_yukle(MODUL)
 X = X[GIRDI_SUTUNLARI]
 
 # 1) Ön işleme: sayısal sütunlar StandardScaler ile, varsa kategorik sütunlar OneHotEncoder ile işlenir.
@@ -157,4 +170,7 @@ model_kaydet(
     y,
     cv=sonuclar[en_iyi_ad],
     taban=taban,
-    algoritma=en_iyi_ad
+    algoritma=en_iyi_ad,
+    parametreler=aktif_parametreler,
+    sinirlar=sinirlar,
+)
