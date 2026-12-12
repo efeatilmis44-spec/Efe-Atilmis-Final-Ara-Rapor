@@ -1,0 +1,105 @@
+{
+  "modul": "sehim",
+  "baslik": "Kiriş Sehim Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sehim_mm",
+  "birim": "mm",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "malzeme",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Beton",
+        "Çelik"
+      ],
+      "varsayilan": "Çelik"
+    },
+    {
+      "ad": "kesit_tipi",
+      "tip": "kategori",
+      "secenekler": [
+        "Dikdörtgen",
+        "HEA",
+        "IPE",
+        "T-Kesit"
+      ],
+      "varsayilan": "IPE"
+    },
+    {
+      "ad": "aciklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.1,
+      "max": 11.9,
+      "medyan": 7.2
+    },
+    {
+      "ad": "yayili_yuk_kNm",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 5.4,
+      "max": 79.9,
+      "medyan": 41.55
+    },
+    {
+      "ad": "noktasal_yuk_kN",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 149.6,
+      "medyan": 63.55
+    },
+    {
+      "ad": "kesit_genislik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.1,
+      "max": 0.4,
+      "medyan": 0.24
+    },
+    {
+      "ad": "kesit_yukseklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.8,
+      "medyan": 0.545
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 6.400499781542899,
+    "rmse": 11.880860662298193,
+    "r2": 0.8253494046907919
+  },
+  "taban": {
+    "mae": 20.581932109374996,
+    "rmse": 28.443430473220037,
+    "r2": -0.001009532985317918
+  },
+  "algoritma": "Gradient Boosting (Log Hedef)",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "hedef_log_donusumu": true,
+    "n_estimators": 200,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "subsample": 1.0,
+    "min_samples_leaf": 1,
+    "hedef_donusumu": "log1p / expm1 (TransformedTargetRegressor)"
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model, 400 satırlık eğitim verisindeki malzeme, kesit geometrisi, açıklık ve yük ilişkilerinden öğrenmiştir; mesnet koşulları, süreklilik veya gerçek saha yükleme senaryolarındaki farklılıklar orta nokta sehim tahmininde sapmaya yol açabilir.",
+    "Eğitim verisindeki açıklık, kesit boyutları ve yük aralıklarının dışındaki uç değerlerde veya yüksek sehime sahip kritik durumlarda tahmin hatası artabilir."
+  ],
+  "veri_ozeti": "4bb1a2cf4f4fad4b86ff266d5de45457a659c9aef5925bb6c828214d88d9cb83",
+  "paket_no": 2023232018,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
